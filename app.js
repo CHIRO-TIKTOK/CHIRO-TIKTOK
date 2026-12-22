@@ -157,9 +157,11 @@ function renderApp() {
     </main>
 
     <footer>
-      <a href="https://www.tiktok.com/@project_chiro"
-         target="_blank"
-         rel="noopener noreferrer">
+      <a
+        href="https://www.tiktok.com/@project_chiro"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         TIKTOK @PROJECT_CHIRO
       </a>
 
@@ -170,31 +172,24 @@ function renderApp() {
   app.querySelectorAll(".buy-button").forEach(button => {
     button.addEventListener("click", () => {
       const price = Number(button.dataset.price);
-      const productName = button.dataset.product;
-      const planName = button.dataset.plan;
 
       if (!Number.isFinite(price) || price <= 0) {
         alert("Prix invalide.");
         return;
       }
 
-      const confirmed = confirm(
-        `Achat : ${productName.toUpperCase()} — ${planName} — ${formatPrice(price)}.\nContinuer vers PayPal ?`
-      );
-
-      if (!confirmed) return;
-
       const paypalUrl =
         `${PAYPAL_BASE_URL}/${price.toFixed(2)}EUR`;
 
-      window.open(paypalUrl, "_blank", "noopener,noreferrer");
+      // Ouvre PayPal et la page de remerciement
+      // dans deux onglets au même clic.
+      const paypalTab = window.open(paypalUrl, "_blank");
+      const thanksTab = window.open(THANK_YOU_URL, "_blank");
 
-      const goToThanks = confirm(
-        "Après ton paiement, veux-tu ouvrir la page de remerciement ?"
-      );
-
-      if (goToThanks) {
-        window.location.href = THANK_YOU_URL;
+      if (!paypalTab || !thanksTab) {
+        alert(
+          "Une fenêtre a été bloquée. Autorise les pop-ups dans ton navigateur."
+        );
       }
     });
   });

@@ -5,294 +5,273 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f5f4f1">
-  <title>CHIRO — Script Quest Shop</title>
+  <title>CHIRO — SCRIPT SHOP</title>
 
   <style>
-    :root {
-      --background: #f5f4f1;
-      --white: #ffffff;
-      --black: #191919;
-      --gray: #77736f;
-      --purple: #7354a5;
-      --light-purple: #eee9f4;
-      --border: #dedbd6;
-    }
-
     * {
+      margin: 0;
+      padding: 0;
       box-sizing: border-box;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
-      margin: 0;
+      background: #f5f4f1;
+      color: #171717;
       font-family: Arial, Helvetica, sans-serif;
-      background: var(--background);
-      color: var(--black);
-    }
-
-    .wrap {
-      width: min(950px, calc(100% - 36px));
-      margin: auto;
     }
 
     header {
-      padding: 55px 0 35px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .brand {
-      font-size: 46px;
-      font-weight: 800;
-      letter-spacing: -3px;
-      margin: 0;
-    }
-
-    .brand span {
-      color: var(--purple);
-    }
-
-    .subtitle {
-      color: var(--gray);
-      font-size: 14px;
-      margin-top: 9px;
-    }
-
-    nav {
-      display: flex;
-      gap: 25px;
-      margin-top: 30px;
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      color: var(--black);
-      font-size: 12px;
-      text-decoration: none;
-      font-weight: bold;
-      text-transform: uppercase;
-    }
-
-    nav a:hover {
-      color: var(--purple);
-    }
-
-    section {
-      padding: 38px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    h2 {
-      font-size: 24px;
-      margin: 0 0 8px;
-    }
-
-    .section-description {
-      font-size: 13px;
-      color: var(--gray);
-      margin-bottom: 24px;
-    }
-
-    .link-card {
+      height: 75px;
+      padding: 0 7%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 19px 0;
-      border-bottom: 1px solid var(--border);
-      color: var(--black);
-      text-decoration: none;
+      border-bottom: 1px solid #e5e3e0;
     }
 
-    .link-card strong {
+    .logo {
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: -2px;
+      text-decoration: none;
+      color: #171717;
+    }
+
+    .logo span,
+    .hero h1 span {
+      color: #7354a5;
+    }
+
+    .header-label,
+    .eyebrow {
+      color: #777;
+      font-size: 11px;
+      letter-spacing: 2px;
+      font-weight: bold;
+    }
+
+    main {
+      max-width: 1200px;
+      width: 86%;
+      margin: auto;
+    }
+
+    .hero {
+      padding: 90px 0 75px;
+    }
+
+    .hero h1 {
+      font-size: clamp(48px, 8vw, 100px);
+      line-height: .95;
+      letter-spacing: -6px;
+      margin: 20px 0;
+    }
+
+    .hero-description {
+      color: #777;
       font-size: 15px;
     }
 
-    .link-card small {
-      display: block;
-      color: var(--gray);
-      margin-top: 5px;
-      font-size: 12px;
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #dedbd7;
+      padding-bottom: 20px;
+      margin-bottom: 25px;
     }
 
-    .arrow {
-      color: var(--purple);
-      font-size: 20px;
+    .section-heading h2 {
+      font-size: 19px;
     }
 
-    .shop-grid {
+    .section-heading span {
+      color: #777;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    .products-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 22px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 25px;
     }
 
-    .product {
-      background: var(--white);
-      border: 1px solid var(--border);
-      padding: 18px;
+    .product-card {
+      background: white;
+      border: 1px solid #e5e3e0;
+      padding: 20px;
       min-width: 0;
     }
 
-    .product img {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      display: block;
-      margin-bottom: 16px;
-      background: var(--light-purple);
-    }
-
-    .product h3 {
-      font-size: 19px;
-      margin: 0 0 8px;
-    }
-
-    .desc {
-      color: var(--gray);
-      font-size: 13px;
-      line-height: 1.5;
-      min-height: 38px;
-    }
-
-    .features {
+    .product-image {
+      background: #f5f4f1;
+      height: 260px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin: 14px 0;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
     }
 
-    .features span {
-      background: var(--light-purple);
-      border: 1px solid #ded4e9;
-      padding: 6px 8px;
-      font-size: 10px;
-      color: #604582;
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
 
-    .plans {
-      margin-top: 15px;
+    .product-content h2 {
+      font-size: 23px;
+      margin-top: 22px;
+    }
+
+    .product-description {
+      color: #888;
+      font-size: 11px;
+      margin: 10px 0 20px;
+      overflow-wrap: anywhere;
     }
 
     .plan {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 13px 0;
-      border-top: 1px solid #eee;
-      font-size: 13px;
+      align-items: center;
+      gap: 12px;
+      padding: 17px 0;
+      border-top: 1px solid #eceae7;
     }
 
-    .plan b {
+    .plan-info,
+    .plan-buy {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .plan-info strong {
+      font-size: 12px;
+    }
+
+    .plan-info del {
+      font-size: 11px;
+      color: #999;
+    }
+
+    .plan-buy {
+      align-items: flex-end;
+    }
+
+    .plan-buy strong {
       font-size: 14px;
     }
 
-    .old {
-      color: #999;
+    .buy-button {
+      background: #7354a5;
+      color: white;
+      border: none;
+      padding: 11px 22px;
+      cursor: pointer;
       font-size: 11px;
-      margin-right: 5px;
-    }
-
-    .plan a {
-      color: var(--purple);
       font-weight: bold;
-      font-size: 12px;
-      text-decoration: underline;
-      white-space: nowrap;
+      letter-spacing: 1px;
     }
 
-    .plan a:hover {
-      color: var(--black);
+    .buy-button:hover {
+      background: #5e438b;
     }
 
-    .notice {
-      font-size: 12px;
-      color: var(--gray);
-      line-height: 1.6;
-      margin-top: 30px;
+    .quest-section {
+      background: #eee9f4;
+      padding: 40px;
+      margin: 80px 0;
+    }
+
+    .quest-section h2 {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .quest-section p {
+      color: #777;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    .quest-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .quest-button {
+      display: inline-block;
+      background: white;
+      border: 1px solid #ddd5e8;
+      padding: 14px 22px;
+      font-size: 11px;
+      font-weight: bold;
+      text-decoration: none;
+      color: #171717;
+    }
+
+    .quest-button:hover {
+      background: #7354a5;
+      color: white;
     }
 
     footer {
-      padding: 30px 0;
-      color: var(--gray);
-      font-size: 12px;
+      border-top: 1px solid #e5e3e0;
+      padding: 35px 7%;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: #777;
     }
 
-    @media (max-width: 650px) {
-      .shop-grid {
+    footer a {
+      color: #7354a5;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    @media (max-width: 700px) {
+      main {
+        width: 90%;
+      }
+
+      .hero {
+        padding: 70px 0 55px;
+      }
+
+      .hero h1 {
+        letter-spacing: -3px;
+      }
+
+      .products-grid {
         grid-template-columns: 1fr;
       }
 
-      .brand {
-        font-size: 38px;
+      .product-image {
+        height: 230px;
+      }
+
+      .quest-section {
+        padding: 25px;
+      }
+
+      footer {
+        flex-direction: column;
       }
     }
   </style>
+
+  <script src="app.js" defer></script>
 </head>
 
 <body>
-  <div class="wrap">
-
-    <header>
-      <h1 class="brand">CHI<span>RO.</span></h1>
-      <p class="subtitle">Official links & digital shop.</p>
-
-      <nav>
-        <a href="#root">Root Quest</a>
-        <a href="#shop">Script Quest Shop</a>
-      </nav>
-    </header>
-
-    <main>
-      <section id="root">
-        <h2>ROOT QUEST</h2>
-        <p class="section-description">
-          Tutoriels et ressources.
-        </p>
-
-        <a class="link-card"
-          href="https://www.tiktok.com/@whydoyoucare209/video/7720955274286222623?q"
-          target="_blank" rel="noopener noreferrer">
-          <span>
-            <strong>ROOT QUEST 3 & 3S</strong>
-            <small>Voir le tutoriel TikTok</small>
-          </span>
-          <span class="arrow">↗</span>
-        </a>
-
-        <a class="link-card"
-          href="https://www.tiktok.com/@dawleming/video/7721794124625530125?q"
-          target="_blank" rel="noopener noreferrer">
-          <span>
-            <strong>UNROOT YOUR QUEST — TUTO</strong>
-            <small>Voir le tutoriel TikTok</small>
-          </span>
-          <span class="arrow">↗</span>
-        </a>
-      </section>
-
-      <section id="shop">
-        <h2>SCRIPT QUEST SHOP</h2>
-        <p class="section-description">
-          Découvre les scripts et les tarifs disponibles.
-        </p>
-
-        <div id="products" class="shop-grid"></div>
-
-        <p class="notice">
-          Les paiements sont effectués via PayPal.
-          Vérifie la confirmation du paiement directement sur PayPal.
-        </p>
-      </section>
-    </main>
-
-    <footer>
-      © <span id="year"></span> CHIRO. Tous droits réservés.
-    </footer>
-
+  <div id="app">
+    <p style="padding:40px;text-align:center;">CHARGEMENT...</p>
   </div>
-
-  <script src="app.js"></script>
 </body>
 </html>

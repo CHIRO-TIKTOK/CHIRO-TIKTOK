@@ -6,7 +6,7 @@ const products = [
   {
     id: "gilla-1",
     name: "GILLA 1",
-    image: "gilla-1.webp",
+    image: "assets/gilla-1.webp",
     description: "DUP/FLY/LONG-ARMS/X-RAY/BE-THE-MONSTER-EVERYTIME",
     plans: [
       { name: "1 DAY", price: 1.99 },
@@ -17,7 +17,7 @@ const products = [
   {
     id: "gilla-2",
     name: "GILLA 2",
-    image: "gilla-2.webp",
+    image: "assets/gilla-2.webp",
     description: "GIFT-INFINITY-BOLTS/ALL-MENU",
     plans: [
       { name: "1 DAY", price: 0.99 },
@@ -28,7 +28,7 @@ const products = [
   {
     id: "gilla-3-bundle",
     name: "GILLA 3 — 2 SCRIPTS IN 1 MENU",
-    image: "gilla-3.webp",
+    image: "assets/gilla-3.webp",
     description: "THE 2 SCRIPT IN 1 MENU",
     plans: [
       { name: "1 DAY", price: 7.99 },
@@ -49,7 +49,7 @@ const questLinks = [
   }
 ];
 
-const app = document.querySelector("#app");
+const app = document.getElementById("app");
 
 function formatPrice(price) {
   return new Intl.NumberFormat("fr-FR", {
@@ -83,7 +83,11 @@ function createProductCard(product) {
   return `
     <article class="product-card">
       <div class="product-image">
-        <img src="${product.image}" alt="${product.name}" loading="lazy">
+        <img
+          src="${product.image}"
+          alt="${product.name}"
+          loading="lazy"
+        >
       </div>
 
       <div class="product-content">
@@ -103,8 +107,12 @@ function createQuestSection() {
 
       <div class="quest-links">
         ${questLinks.map(quest => `
-          <a href="${quest.url}" target="_blank" rel="noopener noreferrer"
-             class="quest-button">
+          <a
+            href="${quest.url}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="quest-button"
+          >
             ${quest.name}
           </a>
         `).join("")}
@@ -120,7 +128,7 @@ function renderApp() {
   }
 
   app.innerHTML = `
-    <header class="site-header">
+    <header>
       <a href="#" class="logo">CHIRO<span>.</span></a>
       <span class="header-label">SCRIPT SHOP</span>
     </header>
@@ -148,11 +156,13 @@ function renderApp() {
       ${createQuestSection()}
     </main>
 
-    <footer class="site-footer">
+    <footer>
       <a href="https://www.tiktok.com/@project_chiro"
-         target="_blank" rel="noopener noreferrer">
+         target="_blank"
+         rel="noopener noreferrer">
         TIKTOK @PROJECT_CHIRO
       </a>
+
       <p>© ${new Date().getFullYear()} CHIRO. ALL RIGHTS RESERVED.</p>
     </footer>
   `;
@@ -174,12 +184,13 @@ function renderApp() {
 
       if (!confirmed) return;
 
-      const paypalUrl = `${PAYPAL_BASE_URL}/${price.toFixed(2)}EUR`;
+      const paypalUrl =
+        `${PAYPAL_BASE_URL}/${price.toFixed(2)}EUR`;
 
       window.open(paypalUrl, "_blank", "noopener,noreferrer");
 
       const goToThanks = confirm(
-        "Après ton paiement, ouvre la page de remerciement ?"
+        "Après ton paiement, veux-tu ouvrir la page de remerciement ?"
       );
 
       if (goToThanks) {

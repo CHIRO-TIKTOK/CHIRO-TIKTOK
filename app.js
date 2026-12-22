@@ -40,11 +40,11 @@ const products = [
 
 const questLinks = [
   {
-    name: "QUEST 1",
+    name: "QUEST 3 & 3S ROOT",
     url: "https://www.tiktok.com/@whydoyoucare209/video/7720955274286222623?q"
   },
   {
-    name: "QUEST 2",
+    name: "UNROOT YOUR QUEST",
     url: "https://www.tiktok.com/@dawleming/video/7721794124625530125?q"
   }
 ];

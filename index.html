@@ -1,1 +1,298 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f4f1">
+  <title>CHIRO — Script Quest Shop</title>
+
+  <style>
+    :root {
+      --background: #f5f4f1;
+      --white: #ffffff;
+      --black: #191919;
+      --gray: #77736f;
+      --purple: #7354a5;
+      --light-purple: #eee9f4;
+      --border: #dedbd6;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--background);
+      color: var(--black);
+    }
+
+    .wrap {
+      width: min(950px, calc(100% - 36px));
+      margin: auto;
+    }
+
+    header {
+      padding: 55px 0 35px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: -3px;
+      margin: 0;
+    }
+
+    .brand span {
+      color: var(--purple);
+    }
+
+    .subtitle {
+      color: var(--gray);
+      font-size: 14px;
+      margin-top: 9px;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--black);
+      font-size: 12px;
+      text-decoration: none;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    nav a:hover {
+      color: var(--purple);
+    }
+
+    section {
+      padding: 38px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 24px;
+      margin: 0 0 8px;
+    }
+
+    .section-description {
+      font-size: 13px;
+      color: var(--gray);
+      margin-bottom: 24px;
+    }
+
+    .link-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 19px 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--black);
+      text-decoration: none;
+    }
+
+    .link-card strong {
+      font-size: 15px;
+    }
+
+    .link-card small {
+      display: block;
+      color: var(--gray);
+      margin-top: 5px;
+      font-size: 12px;
+    }
+
+    .arrow {
+      color: var(--purple);
+      font-size: 20px;
+    }
+
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .product {
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 18px;
+      min-width: 0;
+    }
+
+    .product img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+      margin-bottom: 16px;
+      background: var(--light-purple);
+    }
+
+    .product h3 {
+      font-size: 19px;
+      margin: 0 0 8px;
+    }
+
+    .desc {
+      color: var(--gray);
+      font-size: 13px;
+      line-height: 1.5;
+      min-height: 38px;
+    }
+
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 14px 0;
+    }
+
+    .features span {
+      background: var(--light-purple);
+      border: 1px solid #ded4e9;
+      padding: 6px 8px;
+      font-size: 10px;
+      color: #604582;
+    }
+
+    .plans {
+      margin-top: 15px;
+    }
+
+    .plan {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 0;
+      border-top: 1px solid #eee;
+      font-size: 13px;
+    }
+
+    .plan b {
+      font-size: 14px;
+    }
+
+    .old {
+      color: #999;
+      font-size: 11px;
+      margin-right: 5px;
+    }
+
+    .plan a {
+      color: var(--purple);
+      font-weight: bold;
+      font-size: 12px;
+      text-decoration: underline;
+      white-space: nowrap;
+    }
+
+    .plan a:hover {
+      color: var(--black);
+    }
+
+    .notice {
+      font-size: 12px;
+      color: var(--gray);
+      line-height: 1.6;
+      margin-top: 30px;
+    }
+
+    footer {
+      padding: 30px 0;
+      color: var(--gray);
+      font-size: 12px;
+    }
+
+    @media (max-width: 650px) {
+      .shop-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .brand {
+        font-size: 38px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <header>
+      <h1 class="brand">CHI<span>RO.</span></h1>
+      <p class="subtitle">Official links & digital shop.</p>
+
+      <nav>
+        <a href="#root">Root Quest</a>
+        <a href="#shop">Script Quest Shop</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="root">
+        <h2>ROOT QUEST</h2>
+        <p class="section-description">
+          Tutoriels et ressources.
+        </p>
+
+        <a class="link-card"
+          href="https://www.tiktok.com/@whydoyoucare209/video/7720955274286222623?q"
+          target="_blank" rel="noopener noreferrer">
+          <span>
+            <strong>ROOT QUEST 3 & 3S</strong>
+            <small>Voir le tutoriel TikTok</small>
+          </span>
+          <span class="arrow">↗</span>
+        </a>
+
+        <a class="link-card"
+          href="https://www.tiktok.com/@dawleming/video/7721794124625530125?q"
+          target="_blank" rel="noopener noreferrer">
+          <span>
+            <strong>UNROOT YOUR QUEST — TUTO</strong>
+            <small>Voir le tutoriel TikTok</small>
+          </span>
+          <span class="arrow">↗</span>
+        </a>
+      </section>
+
+      <section id="shop">
+        <h2>SCRIPT QUEST SHOP</h2>
+        <p class="section-description">
+          Découvre les scripts et les tarifs disponibles.
+        </p>
+
+        <div id="products" class="shop-grid"></div>
+
+        <p class="notice">
+          Les paiements sont effectués via PayPal.
+          Vérifie la confirmation du paiement directement sur PayPal.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="year"></span> CHIRO. Tous droits réservés.
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

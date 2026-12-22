@@ -1,131 +1,216 @@
-const PAYPAL_BASE = "https://paypal.me/SCRIPT4GAME";
+
+const THANK_YOU_URL = "https://chiro-tiktok.github.io/CHIRO-TIKTOK2/";
+const PAYPAL_BASE_URL = "https://paypal.me/SCRIPT4GAME";
 
 const products = [
   {
-    name: "GILLA",
-    image: "assets/gilla-1.webp",
-    description: "DUP / FLY / LONG-ARMS / X-RAY / BE THE MONSTER EVERYTIME",
-    tags: ["DUP", "FLY", "LONG-ARMS", "X-RAY"],
+    id: "gilla-1",
+    name: "GILLA 1",
+    image: "gilla-1.webp",
+    description: "DUP/FLY/LONG-ARMS/X-RAY/BE-THE-MONSTER-EVERYTIME",
     plans: [
-      { label: "1 jour", price: "1,99 €", amount: "1.99" },
-      { label: "1 semaine", price: "5,99 €", old: "13,93 €", amount: "5.99" },
-      { label: "Lifetime", price: "49,99 €", old: "124,99 €", amount: "49.99" }
+      { name: "1 DAY", price: 1.99 },
+      { name: "1 WEEK", price: 5.99, oldPrice: 13.93 },
+      { name: "LIFETIME", price: 49.99, oldPrice: 124.99 }
     ]
   },
   {
+    id: "gilla-2",
     name: "GILLA 2",
-    image: "assets/gilla-2.webp",
-    description: "GIFT-INFINITY-BOLTS / ALL-MENU",
-    tags: ["GIFT-INFINITY-BOLTS", "ALL-MENU"],
+    image: "gilla-2.webp",
+    description: "GIFT-INFINITY-BOLTS/ALL-MENU",
     plans: []
   },
   {
+    id: "gilla-3",
     name: "GILLA 3",
-    image: "assets/gilla-3.webp",
-    description: "Script GILLA 3.",
-    tags: ["GILLA 3"],
+    image: "gilla-3.webp",
+    description: "SCRIPT GILLA 3",
     plans: [
-      { label: "1 jour", price: "0,99 €", amount: "0.99" },
-      { label: "1 semaine", price: "3,99 €", old: "6,93 €", amount: "3.99" },
-      { label: "Lifetime", price: "28,99 €", old: "98,99 €", amount: "28.99" }
+      { name: "1 DAY", price: 0.99 },
+      { name: "1 WEEK", price: 3.99, oldPrice: 6.93 },
+      { name: "LIFETIME", price: 28.99, oldPrice: 98.99 }
     ]
   },
   {
-    name: "GILLA 3 — THE 2 SCRIPTS IN 1 MENU",
-    image: "assets/gilla-3.webp",
-    description: "Les deux scripts réunis dans un seul menu.",
-    tags: ["2 SCRIPTS", "1 MENU"],
+    id: "gilla-3-bundle",
+    name: "GILLA 3 — 2 SCRIPTS IN 1 MENU",
+    image: "gilla-3.webp",
+    description: "THE 2 SCRIPT IN 1 MENU",
     plans: [
-      { label: "1 jour", price: "7,99 €", amount: "7.99" },
-      { label: "1 semaine", price: "44,99 €", old: "55,93 €", amount: "44.99" },
-      { label: "Lifetime", price: "249,99 €", old: "454,99 €", amount: "249.99" }
+      { name: "1 DAY", price: 7.99 },
+      { name: "1 WEEK", price: 44.99, oldPrice: 55.93 },
+      { name: "LIFETIME", price: 249.99, oldPrice: 454.99 }
     ]
   }
 ];
 
-const container = document.querySelector("#products");
+const questLinks = [
+  {
+    name: "QUEST 1",
+    url: "https://www.tiktok.com/@whydoyoucare209/video/7720955274286222623?q"
+  },
+  {
+    name: "QUEST 2",
+    url: "https://www.tiktok.com/@dawleming/video/7721794124625530125?q"
+  }
+];
 
-products.forEach((product) => {
-  const card = document.createElement("article");
-  card.className = "product";
+const app = document.querySelector("#app");
 
-  const image = document.createElement("img");
-  image.src = product.image;
-  image.alt = `Illustration ${product.name}`;
-  image.loading = "lazy";
+function formatPrice(price) {
+  return new Intl.NumberFormat("fr-FR", {
+    style: "currency",
+    currency: "EUR"
+  }).format(price);
+}
 
-  image.onerror = () => {
-    image.removeAttribute("src");
-    image.alt = "Ajoute l'image du produit dans le dossier assets.";
-    image.style.display = "none";
-  };
+function createProductCard(product) {
+  const plansHTML = product.plans.length
+    ? product.plans.map(plan => `
+        <div class="plan">
+          <div class="plan-info">
+            <strong>${plan.name}</strong>
+            ${plan.oldPrice ? `<del>${formatPrice(plan.oldPrice)}</del>` : ""}
+          </div>
+          <div class="plan-buy">
+            <strong>${formatPrice(plan.price)}</strong>
+            <button
+              class="buy-button"
+              data-product="${product.id}"
+              data-plan="${plan.name}"
+              data-price="${plan.price}"
+            >
+              BUY
+            </button>
+          </div>
+        </div>
+      `).join("")
+    : `<p class="price-undetermined">Prix à définir</p>`;
 
-  card.appendChild(image);
+  return `
+    <article class="product-card">
+      <div class="product-image">
+        <img
+          src="${product.image}"
+          alt="${product.name}"
+          loading="lazy"
+        >
+      </div>
 
-  const title = document.createElement("h3");
-  title.textContent = product.name;
-  card.appendChild(title);
+      <div class="product-content">
+        <h2>${product.name}</h2>
+        <p class="product-description">${product.description}</p>
+        <div class="plans">
+          ${plansHTML}
+        </div>
+      </div>
+    </article>
+  `;
+}
 
-  const description = document.createElement("p");
-  description.className = "desc";
-  description.textContent = product.description;
-  card.appendChild(description);
+function createQuestSection() {
+  return `
+    <section class="quest-section">
+      <h2>COMPLETE YOUR QUEST</h2>
+      <p>Consulte les liens ci-dessous pour découvrir les quêtes.</p>
+      <div class="quest-links">
+        ${questLinks.map(quest => `
+          <a
+            href="${quest.url}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="quest-button"
+          >
+            ${quest.name}
+          </a>
+        `).join("")}
+      </div>
+    </section>
+  `;
+}
 
-  const tags = document.createElement("div");
-  tags.className = "features";
-
-  product.tags.forEach((tag) => {
-    const badge = document.createElement("span");
-    badge.textContent = tag;
-    tags.appendChild(badge);
-  });
-
-  card.appendChild(tags);
-
-  const plans = document.createElement("div");
-  plans.className = "plans";
-
-  if (product.plans.length === 0) {
-    const pending = document.createElement("div");
-    pending.className = "plan";
-    pending.textContent = "Prix à définir";
-    plans.appendChild(pending);
-  } else {
-    product.plans.forEach((plan) => {
-      const row = document.createElement("div");
-      row.className = "plan";
-
-      const label = document.createElement("span");
-      label.textContent = plan.label;
-
-      const price = document.createElement("span");
-
-      if (plan.old) {
-        const old = document.createElement("del");
-        old.className = "old";
-        old.textContent = plan.old;
-        price.appendChild(old);
-      }
-
-      const current = document.createElement("b");
-      current.textContent = plan.price;
-      price.appendChild(current);
-
-      const choose = document.createElement("a");
-      choose.href = `${PAYPAL_BASE}/${plan.amount}EUR`;
-      choose.target = "_blank";
-      choose.rel = "noopener noreferrer";
-      choose.textContent = "Choisir ↗";
-      choose.style.cssText =
-        "color:#c6a8ff;font-size:11px;font-weight:700;white-space:nowrap";
-
-      row.append(label, price, choose);
-      plans.appendChild(row);
-    });
+function renderApp() {
+  if (!app) {
+    console.error('Élément "#app" introuvable dans index.html.');
+    return;
   }
 
-  card.appendChild(plans);
-  container.appendChild(card);
-});
+  app.innerHTML = `
+    <header class="site-header">
+      <a href="#" class="logo">CHIRO<span>.</span></a>
+      <span class="header-label">SCRIPT SHOP</span>
+    </header>
 
-document.querySelector("#year").textContent = new Date().getFullYear();
+    <main>
+      <section class="hero">
+        <p class="eyebrow">WELCOME TO CHIRO</p>
+        <h1>CHOOSE YOUR<br> <span>SCRIPT.</span></h1>
+        <p class="hero-description">
+          Découvre les scripts disponibles et sélectionne ton offre.
+        </p>
+      </section>
+
+      <section class="products-section">
+        <div class="section-heading">
+          <h2>OUR PRODUCTS</h2>
+          <span>${products.length} PRODUCTS</span>
+        </div>
+
+        <div class="products-grid">
+          ${products.map(createProductCard).join("")}
+        </div>
+      </section>
+
+      ${createQuestSection()}
+    </main>
+
+    <footer class="site-footer">
+      <a href="https://www.tiktok.com/@project_chiro"
+         target="_blank"
+         rel="noopener noreferrer">
+        TIKTOK @PROJECT_CHIRO
+      </a>
+      <p>© ${new Date().getFullYear()} CHIRO. ALL RIGHTS RESERVED.</p>
+    </footer>
+  `;
+
+  app.querySelectorAll(".buy-button").forEach(button => {
+    button.addEventListener("click", () => {
+      const price = Number(button.dataset.price);
+      const productName = button.dataset.product;
+      const planName = button.dataset.plan;
+
+      if (!Number.isFinite(price) || price <= 0) {
+        alert("Prix invalide.");
+        return;
+      }
+
+      const confirmed = confirm(
+        `Tu vas acheter ${productName.toUpperCase()} — ${planName} pour ${formatPrice(price)}.\n\nContinuer vers PayPal ?`
+      );
+
+      if (!confirmed) return;
+
+      /*
+       * PayPal.me ouvre le paiement.
+       * La page de remerciement n'est PAS automatiquement
+       * déclenchée par une confirmation réelle du paiement.
+       */
+      const paypalUrl =
+        `${PAYPAL_BASE_URL}/${price.toFixed(2)}EUR`;
+
+      window.open(paypalUrl, "_blank", "noopener,noreferrer");
+
+      const goToThanks = confirm(
+        "Après ton paiement, veux-tu ouvrir la page de remerciement ?"
+      );
+
+      if (goToThanks) {
+        window.location.href = THANK_YOU_URL;
+      }
+    });
+  });
+}
+
+renderApp();
